@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Rebelión de la Basura | Fragmentar la Obsolescencia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Saira Stencil One y Saira Condensed --><link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Saira+Stencil+One&family=Saira+Condensed:wght@100;300;400;500;600;900&family=Saira:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-color: #0a0a0a;
+            --text-primary: #e0e0e0;
+            --text-dim: #555;
+            --highlight: #ff3e3e;
+            --accent: #00ff99;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: 'Saira Condensed', sans-serif;
+            overflow-x: hidden;
+            cursor: crosshair;
+        }
+
+        /* Tipografías */
+        .font-stencil { font-family: 'Saira Stencil One', sans-serif; }
+        .font-saira-wide { font-family: 'Saira', sans-serif; font-stretch: expanded; }
+        .font-medium { font-weight: 500; }
+        
+        /* Efectos de texto */
+        .mirror-text { display: inline-block; transform: scaleX(-1); }
+        .upside-down { display: inline-block; transform: rotate(180deg); }
+        .broken-char { display: inline-block; transform: rotate(15deg) translateY(5px); color: var(--text-dim); }
+        .blur-read { filter: blur(1.5px); transition: filter 0.5s; }
+        .blur-read:hover { filter: blur(0); }
+
+        /* Ruido de fondo */
+        .noise-overlay {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            pointer-events: none; z-index: 50; opacity: 0.08;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 250 250' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        /* Efecto Excavación */
+        .buried-text {
+            color: var(--text-dim); filter: blur(4px);
+            transition: all 0.8s cubic-bezier(0.19, 1, 0.22, 1); relative;
+        }
+        .buried-text:hover, .buried-text.excavated { color: var(--text-primary); filter: blur(0px); }
+
+        /* EFECTO FRAGMENTADO (V1) para todo el título hero */
+        .fragment-hero-effect {
+            animation: glitch-reveal 0.1s linear forwards, noise-anim 3s steps(5) infinite alternate;
+            opacity: 0.8;
+            filter: url(#glitch-filter); /* Aplicamos filtro SVG para el glitch real */
+        }
+        @keyframes glitch-reveal { to { opacity: 1; } }
+        @keyframes noise-anim {
+            0% { clip-path: inset(5% 0 95% 0); transform: translate(-2px, 0); opacity: 0.4; }
+            20% { clip-path: inset(80% 0 5% 0); transform: translate(2px, 0); opacity: 1; }
+            40% { clip-path: inset(40% 0 55% 0); transform: translate(-2px, 0); opacity: 0.6; }
+            60% { clip-path: inset(10% 0 85% 0); transform: translate(2px, 0); opacity: 1; }
+            80% { clip-path: inset(60% 0 35% 0); transform: translate(-2px, 0); opacity: 0.5; }
+            100% { clip-path: inset(5% 0 95% 0); transform: translate(2px, 0); opacity: 1; }
+        }
+
+        /* Caja de Manifiesto */
+        .manifesto-box { text-align: left; max-width: max-content; }
+
+        /* Scrollbar y Marquee */
+        ::-webkit-scrollbar { width: 5px; background: var(--bg-color); }
+        ::-webkit-scrollbar-thumb { background: var(--highlight); }
+        .marquee-container { overflow: hidden; white-space: nowrap; position: absolute; opacity: 0.15; font-family: 'Saira Stencil One'; }
+        .marquee-content { display: inline-block; animation: marquee 30s linear infinite; }
+        @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- SVG Filter for Glitch Effect (to be referenced by fragment-hero-effect) --><svg style="position: absolute; width: 0; height: 0;" viewBox="0 0 0 0" xmlns="http://www.w3.org/2000/svg">
+        <filter id="glitch-filter">
+            <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="1" result="noise" />
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="5" xChannelSelector="R" yChannelSelector="G" />
+            <feColorMatrix in="SourceGraphic" type="matrix" values="
+                1 0 0 0 0
+                0 1 0 0 0
+                0 0 1 0 0
+                0 0 0 1 0
+            " result="color"/>
+            <feOffset in="color" dx="2" dy="0" result="redOffset"/>
+            <feOffset in="color" dx="-2" dy="0" result="cyanOffset"/>
+            <feComposite in="redOffset" in2="SourceGraphic" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" result="red"/>
+            <feComposite in="cyanOffset" in2="SourceGraphic" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" result="cyan"/>
+            <feBlend in="red" in2="cyan" mode="screen"/>
+        </filter>
+    </svg>
+
+    <div class="noise-overlay"></div>
+
+    <nav class="fixed top-0 left-0 w-full flex justify-between px-6 py-3 z-40 mix-blend-difference border-b border-white/10 bg-black/80 backdrop-blur-md">
+        <div class="text-sm font-bold tracking-[0.3em] text-white/70 uppercase font-saira-wide">
+            CCPE / AECID <span class="text-[var(--accent)] mirror-text inline-block">[FRAG_MEN_TAD]</span>
+        </div>
+        <div class="text-xs font-stencil text-[var(--highlight)] animate-pulse flex items-center gap-2">
+             REC ●
+        </div>
+    </nav>
+
+    <header class="h-screen relative flex flex-col items-center justify-center overflow-hidden p-6">
+        <div class="marquee-container top-20 -rotate-[5deg] text-8xl text-[#222]">
+            <div class="marquee-content">
+                ERROR_404 // OBSOLESCENCIA // <span class="mirror-text">CONSUMO</span> // DESCARTE // ERROR_404 // OBSOLESCENCIA // <span class="mirror-text">CONSUMO</span> // DESCARTE //
+            </div>
+        </div>
+        
+        <div class="z-10 text-center flex flex-col items-center mix-blend-lighten">
+            <h2 class="text-xl md:text-3xl tracking-[0.5em] font-light mb-6 text-[var(--accent)] uppercase font-saira-wide blur-read">
+                [ CRÓNICA <span class="mirror-text">RECUPERADA</span> ]
+            </h2>
+            
+            <!-- TÍTULO HERO CON SAIRA STENCIL Y ANIMACIÓN V1 --><div class="flex flex-col items-center leading-[0.85] uppercase font-black text-center">
+                <div class="flex items-center gap-4 md:gap-6">
+                    <span class="fragment-hero-effect text-6xl md:text-[9rem] font-stencil">LA</span>
+                    <span class="fragment-hero-effect text-6xl md:text-[9rem] font-stencil">REBELIÓN</span>
+                </div>
+                
+                <div class="flex flex-col md:flex-row items-center gap-4 md:gap-8 mt-2 md:mt-4">
+                    <span class="fragment-hero-effect text-6xl md:text-[9rem] font-stencil">DE LA</span>
+                    <span class="fragment-hero-effect text-6xl md:text-[9rem] font-stencil">BASURA</span>
+                </div>
+            </div>
+            
+            <p class="mt-16 max-w-md text-center text-sm font-saira-wide tracking-widest opacity-60 border border-white/20 p-4">
+                <span class="text-[var(--highlight)] font-stencil">>></span> INICIANDO EXCAVACIÓN DE DATOS...
+            </p>
+        </div>
+    </header>
+
+    <main class="relative z-10 max-w-5xl mx-auto px-6 pb-32 space-y-32">
+        
+        <!-- SECCION 1: CRÓNICA --><section class="min-h-[60vh] flex flex-col justify-center border-l border-[var(--highlight)]/30 pl-8 md:pl-16">
+            <div class="sticky top-24 self-start mb-12 opacity-50">
+                <span class="font-stencil text-4xl text-[var(--highlight)]">1988</span>
+                <span class="block text-xs tracking-[0.5em] uppercase">Archivo Corrupto</span>
+            </div>
+            <div class="text-4xl md:text-6xl font-black leading-none uppercase mb-12 opacity-90 font-saira-wide">
+                EL <span class="font-stencil text-[var(--highlight)] mirror-text">CONFLICTO</span> INVISIBLE
+            </div>
+            <div class="space-y-10 text-2xl md:text-4xl font-light leading-snug text-justify max-w-3xl">
+                <p class="buried-text">
+                    Sucedió en Rosario, años setenta. Un amotinamiento de <span class="font-stencil">cirujas</span> frente a la municipalidad. 
+                    El conflicto: la recolección de r<span class="broken-char">e</span>siduos.
+                </p>
+                <p class="buried-text">
+                    Esta rebelión terminó en una r<span class="mirror-text">e</span>ivindicación por parte de quienes recolectan humildemente lo que otros desechan.
+                    Fue un punto de partida para poner en lugar de actantes a aquello que usualmente llamamos <span class="upside-down">basura</span>.
+                </p>
+            </div>
+        </section>
+
+        <!-- LÍNEA DE TIEMPO --><section class="relative py-20 border-t border-b border-white/10">
+            <h3 class="text-center font-saira-wide text-sm tracking-[0.5em] mb-16 text-[var(--accent)] uppercase">
+                [ Trazabilidad del Desecho ]
+            </h3>
+            <div class="relative grid md:grid-cols-3 gap-8 text-center md:text-left">
+                <div class="absolute top-1/2 left-0 w-full h-px bg-[var(--text-dim)] hidden md:block -z-10"></div>
+                <div class="bg-[var(--bg-color)] p-6 border border-white/10 hover:border-[var(--highlight)] transition-all group">
+                    <div class="font-stencil text-5xl text-[var(--text-dim)] group-hover:text-[var(--highlight)] mb-4">70s</div>
+                    <h4 class="text-xl font-bold uppercase mb-2">El Amotinamiento</h4>
+                    <p class="text-[var(--text-dim)] text-sm">Reclamo visibiliza a los recolectores informales como actores urbanos clave.</p>
+                </div>
+                <div class="bg-[var(--bg-color)] p-6 border border-white/10 hover:border-[var(--accent)] transition-all group md:mt-12">
+                    <div class="font-stencil text-5xl text-[var(--text-dim)] group-hover:text-[var(--accent)] mb-4">1988</div>
+                    <h4 class="text-xl font-bold uppercase mb-2"><span class="mirror-text">Crónica</span> Homónima</h4>
+                    <p class="text-[var(--text-dim)] text-sm">Héctor Sebastianelli publica el texto que da nombre a este movimiento estético-político.</p>
+                </div>
+                <div class="bg-[var(--bg-color)] p-6 border border-white/10 hover:border-white transition-all group">
+                    <div class="font-stencil text-5xl text-[var(--text-dim)] group-hover:text-white mb-4">2025</div>
+                    <h4 class="text-xl font-bold uppercase mb-2">Rebelión Material</h4>
+                    <p class="text-[var(--text-dim)] text-sm">La basura se reconfigura como material semiótico en el arte contemporáneo.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- MANIFIESTO --><section class="min-h-[60vh] flex flex-col justify-center text-right border-r border-[var(--accent)]/30 pr-8 md:pr-16">
+             <div class="sticky top-24 self-end mb-12 opacity-50 text-right">
+                <span class="font-stencil text-4xl text-[var(--accent)]">MANIF_ESTO</span>
+                <span class="block text-xs tracking-[0.5em] uppercase">Reinterpretación</span>
+            </div>
+            <div class="text-4xl md:text-6xl font-black leading-none uppercase mb-12 opacity-90 font-saira-wide">
+                REBELIÓN <span class="font-stencil text-[var(--accent)] upside-down">MATERIAL</span>
+            </div>
+            <div class="space-y-10 text-2xl md:text-4xl font-light leading-snug text-right ml-auto max-w-3xl flex flex-col items-end">
+                <p class="buried-text w-full">
+                    Rompemos la linealidad que va de la utilidad al descarte para abrir otras temporalidades: <span class="blur-read font-saira-wide">recolección, reapropiación y reinvención</span>.
+                </p>
+                <blockquote class="manifesto-box text-3xl md:text-5xl font-black text-white border-l-8 border-[var(--highlight)] pl-6 py-4 mt-16 leading-[0.95] font-stencil mix-blend-difference">
+                    NO PARA ROMANTIZAR<br>
+                    QUE LO VIEJO FUNCIONA,<br>
+                    SINO PARA MOSTRAR QUE<br>
+                    LO QUE SE <span class="text-[var(--highlight)] mirror-text inline-block mx-2">TIRÓ</span><br>
+                    AÚN PARTICIPA<br>
+                    DEL LENGUAJE
+                </blockquote>
+            </div>
+        </section>
+
+        <!-- BASE DE DATOS TESTIMONIAL --><section class="max-w-2xl mx-auto bg-[#111] p-8 border border-white/5 font-mono text-sm relative overflow-hidden">
+            <div class="absolute top-0 right-0 bg-[var(--highlight)] text-black px-2 py-1 text-xs font-bold">REC_LOG.txt</div>
+            <div class="space-y-6 opacity-80">
+                <div class="flex gap-4">
+                    <span class="text-[var(--accent)]">[SYSTEM]:</span>
+                    <p class="text-[var(--text-dim)]">Cargando fragmentos de voz recuperados...</p>
+                </div>
+                <div class="flex gap-4">
+                    <span class="text-[var(--highlight)]">[TESTIMONIO_01]:</span>
+                    <p>"Nos decían que éramos la mugre. Pero sin nosotros, la ciudad se ahogaba en su propia <span class="blur-read bg-white/10 px-1">mierda</span>. Eso fue la rebelión."</p>
+                </div>
+                <div class="flex gap-4">
+                    <span class="text-[var(--highlight)]">[TESTIMONIO_04]:</span>
+                    <p class="blur-read">"Lo que tirás habla más de vos que lo que comprás. Nosotros leíamos la ciudad a través de su basura."</p>
+                </div>
+                 <div class="flex gap-4 animate-pulse">
+                    <span class="text-[var(--accent)]">[SYSTEM]:</span>
+                    <p class="text-[var(--text-dim)]">Conexión inestable. Datos corruptos detectados...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ZONA INTERACTIVA --><section class="py-20 text-center">
+            <h2 class="text-xs font-bold tracking-[0.5em] mb-16 uppercase text-[var(--text-dim)] font-saira-wide">
+                [ Zona de Reapropiación Semiótica ]
+            </h2>
+            <div id="trash-heap" class="flex flex-wrap justify-center gap-6">
+                <span class="trash-item font-stencil text-2xl border-2 border-[#333] px-6 py-3 hover:bg-[var(--highlight)] hover:text-black hover:border-transparent transition-all cursor-pointer select-none mirror-text" data-msg="VALOR">BASURA</span>
+                <span class="trash-item font-saira-wide text-xl border-2 border-[#333] px-6 py-3 hover:bg-[var(--accent)] hover:text-black hover:border-transparent transition-all cursor-pointer select-none upside-down" data-msg="TIEMPO">OBSOLETO</span>
+                <span class="trash-item font-stencil text-2xl border-2 border-[#333] px-6 py-3 hover:bg-white hover:text-black hover:border-transparent transition-all cursor-pointer select-none" data-msg="MEMORIA">DESCARTE</span>
+                <span class="trash-item font-saira-wide text-xl text-[var(--highlight)] border-2 border-[var(--highlight)] px-6 py-3 hover:bg-[var(--highlight)] hover:text-black transition-all cursor-pointer select-none blur-read" data-msg="IDENTIDAD">FALLO</span>
+            </div>
+            <div id="reappropriation-zone" class="mt-20 min-h-[150px] border-4 border-dotted border-[#222] flex items-center justify-center p-8 text-center">
+                <p id="zone-placeholder" class="text-[var(--text-dim)] font-saira-wide tracking-widest text-sm animate-pulse">
+                    >>> ARRASTRA RESTOS AQUÍ PARA RECONFIGURAR SENTIDO <<<
+                </p>
+                <p id="new-meaning" class="hidden text-4xl md:text-6xl font-black uppercase font-stencil text-white mix-blend-difference"></p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-black py-24 px-6 border-t-4 border-[var(--highlight)] relative overflow-hidden">
+        <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-16 relative z-10">
+            <div>
+                <h4 class="font-stencil text-3xl mb-6 text-white/80">FRAGMENTAR<br>LA OBSOLESCENCIA</h4>
+                <div class="h-1 w-20 bg-[var(--accent)] mb-6"></div>
+                <p class="text-lg opacity-70 max-w-md font-medium leading-tight text-white/60">
+                    Saber cuándo y por qué algo se vuelve basura.
+                </p>
+            </div>
+            <div class="text-right self-end space-y-4">
+                <div class="text-white font-bold tracking-[0.2em] uppercase font-saira-wide">CCPE / AECID</div>
+                <div class="font-mono text-xs text-[var(--text-dim)]">
+                    [ERR_LOG]: END_OF_FILE reached unexpectedly.<br>
+                    REBOOTING SYSTEM...
+                </div>
+            </div>
+        </div>
+        <div class="absolute -bottom-20 -left-10 text-[25vw] leading-none font-black text-[#080808] pointer-events-none select-none font-stencil mirror-text opacity-50">
+            FIN
+        </div>
+    </footer>
+
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('excavated');
+            });
+        }, { threshold: 0.25 });
+        document.querySelectorAll('.buried-text').forEach(el => observer.observe(el));
+
+        const trashItems = document.querySelectorAll('.trash-item');
+        const zonePlaceholder = document.getElementById('zone-placeholder');
+        const newMeaning = document.getElementById('new-meaning');
+        let collected = [];
+
+        trashItems.forEach(item => {
+            item.addEventListener('click', () => {
+                item.style.opacity = '0.2'; item.style.pointerEvents = 'none'; item.style.transform = 'scale(0.8) rotate(10deg)';
+                collected.push(item.getAttribute('data-msg'));
+                zonePlaceholder.classList.add('hidden');
+                newMeaning.classList.remove('hidden');
+                newMeaning.innerHTML = collected.join('<span class="text-[var(--highlight)] mx-4">//</span>');
+            });
+        });
+    </script>
+</body>
+</html>
